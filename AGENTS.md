@@ -28,6 +28,7 @@ pytest tests/ --ignore=tests/ha
 
 This project's critical paths:
 - `webrelay/`, `coordinator.py`, `switch.py` and `button.py`: they write coils and pulse relays. New code that writes to the board goes there too.
+- `entity.py` and `config_flow.py`: they set each relay's pulse length, which relay an option applies to, and the check that the board is a WebRelay-Quad before anything writes to it.
 - `manifest.json` and `hacs.json`: they set the integration's dependencies, its version, and the Home Assistant version it needs.
 
 ## Workflow (guide §4)

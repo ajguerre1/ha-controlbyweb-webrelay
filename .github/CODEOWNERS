@@ -19,8 +19,11 @@ requirements*.txt    @ajguerre1
 # What gate runs: test config
 conftest.py          @ajguerre1
 
-# This project: the code that switches relays, which drive door releases and gate triggers
+# This project: the code that switches relays, which drive door releases and gate triggers,
+# and the code that sets each relay's pulse length and which relay it applies to
 /custom_components/controlbyweb/webrelay/       @ajguerre1
 /custom_components/controlbyweb/coordinator.py  @ajguerre1
 /custom_components/controlbyweb/switch.py       @ajguerre1
 /custom_components/controlbyweb/button.py       @ajguerre1
+/custom_components/controlbyweb/entity.py       @ajguerre1
+/custom_components/controlbyweb/config_flow.py  @ajguerre1

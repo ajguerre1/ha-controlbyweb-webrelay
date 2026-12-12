@@ -52,9 +52,9 @@ class ControlByWebEntity(CoordinatorEntity[ControlByWebCoordinator]):
 
         The whole label is substituted, not just the name, because the word
         "Relay" is only wanted when there is nothing better to say. Naming relay
-        1 "Street Door" under a template of "Relay {relay}" produced
-        "WebRelay-Quad Relay Street Door" on the live system -- correct, and
-        obviously written by a computer.
+        1 "Example Door" under a template of "Relay {relay}" produced
+        "WebRelay-Quad Relay Example Door" -- correct, and obviously written by
+        a computer.
         """
         if name := self._relay_options.get(CONF_RELAY_NAME):
             return {"relay": name}

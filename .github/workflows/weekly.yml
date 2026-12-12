@@ -13,7 +13,8 @@ jobs:
 
   report:
     needs: checks
-    if: failure()
+    # Not failure(): a check that hits its timeout can end as cancelled, and that must report too.
+    if: ${{ !cancelled() && needs.checks.result != 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

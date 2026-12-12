@@ -9,6 +9,10 @@ updates:
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
+    # Pinned to Home Assistant core's versions (requirements-test.txt); bumped by hand when core moves.
+    ignore:
+      - dependency-name: "modbus-connection"
+      - dependency-name: "pymodbus"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
