@@ -11,6 +11,7 @@
 /.gitleaks.toml      @ajguerre1
 /.gitleaksignore     @ajguerre1
 /.gitattributes      @ajguerre1
+/.gitignore          @ajguerre1
 # Dependency manifests, and the files that set the Home Assistant and HACS versions
 pyproject.toml       @ajguerre1
 requirements*.txt    @ajguerre1

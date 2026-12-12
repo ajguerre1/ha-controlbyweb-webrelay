@@ -7,7 +7,7 @@ This project follows agentic SDLC v3.0 (`ajguerre1/agentic-sdlc`, `AGENTIC_SDLC.
 - **What it is:** a Home Assistant custom integration for the ControlByWeb WebRelay-Quad (X-WR-4R3-I and X-WR-4R3-E) over Modbus TCP, installed through HACS. Domain `controlbyweb`, package `custom_components/controlbyweb/`. What users see is in `README.md`.
 - **Stack:** Python 3.14; Home Assistant 2026.9.0 or later; ruff; pytest with `pytest-homeassistant-custom-component`; hassfest and the HACS action in CI.
 - **Modules:** E (releases, `docs/agentic-sdlc/RELEASES.md`) and P (public repo).
-- **Live systems:** none from this repo. Once installed, the integration switches relays that drive door releases and gate triggers. Tests use `modbus_connection`'s mock and the fakes in `tests/conftest.py`.
+- **Live systems:** the WebRelay-Quad boards, over Modbus TCP on the LAN. Once installed, the integration switches relays that drive door releases and gate triggers. Agents may read relay state; a read takes one of the board's two Modbus connections (see Project notes). A pulse or switch needs Alvaro's go (see Never). Tests use `modbus_connection`'s mock and the fakes in `tests/conftest.py`.
 
 ## Checks (run before every PR; CI's `gate` runs the same)
 
@@ -45,7 +45,7 @@ This project's critical paths:
 - Merge by hand, approve a PR, or use admin bypass.
 - Force-push, rewrite published history, or delete `main`, `state` or a tag.
 - Create a release tag or deploy, except through the release gate with a code Alvaro has just given.
-- Act on a live system (guide §7). Pulse or switch a relay only with Alvaro's go for that relay in that session; reading relay state is passive.
+- Act on a live system (guide §7). Pulse or switch a relay only with Alvaro's go for that relay in that session, then put back what you found; reading relay state is allowed.
 - Read, print or commit credentials.
 - Get around a refusal. Say what was refused, and ask.
 
