@@ -13,10 +13,14 @@ This project follows agentic SDLC v3.0 (`ajguerre1/agentic-sdlc`, `AGENTIC_SDLC.
 
 ```text
 pip install ruff pytest pytest-asyncio "modbus-connection[tmodbus]==4.10.0"
+python -P -m pytest -c pyproject.toml --import-mode=importlib -p no:cacheprovider tests/test_no_site_data.py -q -rs
 ruff check .
 ruff format --check .
 pytest tests/ --ignore=tests/ha
+diff custom_components/controlbyweb/strings.json custom_components/controlbyweb/translations/en.json
 ```
+
+The site-data guard runs first, in a process of its own, so no other file in the repo runs alongside it, and every file that process loads is in CODEOWNERS (guide §3). `-P` and `--import-mode=importlib` keep the repo root off `sys.path`, and `tests/conftest.py` appends the component directory rather than putting it first, so a new file in either can't load into the guard's process, and `-c pyproject.toml` keeps a new `pytest.ini`, `tox.ini` or `setup.cfg` from changing its options. CI runs it the same way before the full suite. `sh scripts/preflight.sh` runs all five, in this order, and fails on any of them. Run it before every push: it's the only place the site-data check has its denylist. `tests/test_no_site_data.py` reads its denylist from the gitignored `local/site-terms.txt`, which only Alvaro's main checkout has; from a worktree it finds the main checkout's through `git rev-parse --git-common-dir`. Without one, as in CI, the check skips and says the guard is INACTIVE, and preflight then fails instead of saying "safe to push".
 
 `tests/ha/` imports Home Assistant, which can't be imported on Windows, so it runs in CI only (`pip install -r requirements-test.txt`, then `pytest tests/`). CI also checks that `strings.json` and `translations/en.json` are identical, and runs hassfest and HACS validation.
 
@@ -30,6 +34,7 @@ This project's critical paths:
 - `webrelay/`, `coordinator.py`, `switch.py` and `button.py`: they write coils and pulse relays. New code that writes to the board goes there too.
 - `entity.py` and `config_flow.py`: they set each relay's pulse length, which relay an option applies to, and the check that the board is a WebRelay-Quad before anything writes to it.
 - `manifest.json` and `hacs.json`: they set the integration's dependencies, its version, and the Home Assistant version it needs.
+- The guards: `.gitignore` (keeps `local/` and `captures/` out), `tests/test_no_site_data.py` and `scripts/preflight.sh`, which runs it, and `tests/__init__.py`, which the guard's process loads along with `tests/conftest.py`.
 
 ## Workflow (guide §4)
 
@@ -51,7 +56,7 @@ This project's critical paths:
 
 ## Project notes
 
-- **Public repo, no site data.** A relay is usually named after what it opens, so a captured transcript is site data even without credentials. No real addresses or relay labels in code, tests, docs, commit messages or issues. Tests use documentation addresses (`192.0.2.x`). Captures go in the gitignored `captures/` or `local/`.
+- **Public repo, no site data.** A relay is usually named after what it opens, so a captured transcript is site data even without credentials. No real addresses or relay labels in code, tests, docs, commit messages or issues. Tests use documentation addresses (`192.0.2.x`). Captures go in the gitignored `captures/` or `local/`. `tests/test_no_site_data.py` checks every tracked file, read as bytes, for each term in `local/site-terms.txt` (one per line, `#` for a comment), which Alvaro writes; agents never open, print or quote it, and a finding names the file and line only.
 - **Never enable the board's control password.** The board turns Modbus off while one is set. It has no other credentials.
 - **Two Modbus connections, and Home Assistant holds one.** A third is accepted and dropped at once, with no error. Close a probe connection as soon as you're done; a YAML `modbus:` hub for the same board takes the second slot.
 - **Only the WebRelay-Quad.** Don't add another ControlByWeb model's register map without testing it on that hardware.

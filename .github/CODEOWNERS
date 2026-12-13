@@ -32,3 +32,11 @@ conftest.py          @ajguerre1
 /custom_components/controlbyweb/button.py       @ajguerre1
 /custom_components/controlbyweb/entity.py       @ajguerre1
 /custom_components/controlbyweb/config_flow.py  @ajguerre1
+
+# The repo's own guard: the site-data check, which keeps the terms of the gitignored denylist
+# (relay labels, addresses) out of this public repo, and the preflight that runs it before a push.
+# /.gitignore, above, keeps local/ and captures/ out of git. The guard runs first, alone, and its
+# process loads only itself, tests/__init__.py and tests/conftest.py (conftest.py, above).
+/scripts/preflight.sh                           @ajguerre1
+/tests/test_no_site_data.py                     @ajguerre1
+/tests/__init__.py                              @ajguerre1
