@@ -8,7 +8,7 @@
 
 pytest>=8.0
 pytest-asyncio>=0.24
-ruff>=0.7
+ruff>=0.17.6
 
 # The register map and the word-swapped float encoder are the integration's own code, but the
 # Modbus transport is NOT: it comes from `modbus_connection`, which arrives with Home Assistant's
@@ -38,5 +38,5 @@ pymodbus==3.13.1
 # A floor rather than `==` so the weekly scheduled run still picks up new Home Assistant
 # releases. Catching breakage from those is the reason that run exists; an exact pin would
 # quietly turn it into a no-op.
-pytest-homeassistant-custom-component>=0.13.363
+pytest-homeassistant-custom-component>=0.13.375
 pytest-cov
