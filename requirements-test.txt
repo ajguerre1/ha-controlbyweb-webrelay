@@ -8,7 +8,7 @@
 
 pytest>=8.0
 pytest-asyncio>=0.24
-ruff>=0.17.6
+ruff>=0.17.7
 
 # The register map and the word-swapped float encoder are the integration's own code, but the
 # Modbus transport is NOT: it comes from `modbus_connection`, which arrives with Home Assistant's
