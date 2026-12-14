@@ -10,9 +10,13 @@ updates:
       minor-and-patch:
         update-types: ["minor", "patch"]
     # Pinned to Home Assistant core's versions (requirements-test.txt); bumped by hand when core moves.
+    # pytest-homeassistant-custom-component pins pytest and pytest-asyncio exactly,
+    # so a higher floor in requirements-test.txt can't install. They move with that package.
     ignore:
       - dependency-name: "modbus-connection"
       - dependency-name: "pymodbus"
+      - dependency-name: "pytest"
+      - dependency-name: "pytest-asyncio"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
